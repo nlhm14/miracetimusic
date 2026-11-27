@@ -770,9 +770,10 @@ p + p { margin-top: 1em; }
   align-items: center;
   gap: 24px;
 }
-/* The frame around the animation: the drawn thorns (images_processed/animations/frame.png,
+/* The frame around the animation: the drawn thorns (images_processed/animations/frame-<n>.png,
    made by process_images.sh) laid over the video. The video itself is cut to the frame's
-   outline (frame-mask.png), so it doesn't show in the corners outside the thorns. */
+   outline (frame-<n>-mask.png), so it doesn't show in the corners outside the thorns.
+   To try another version of the frame, change the number in the 4 URLs below (frame-2...). */
 .theater-frame {
   --frame-color: #000;    /* color of the thorns; e.g. var(--accent) for gold */
   position: relative;
@@ -784,8 +785,8 @@ p + p { margin-top: 1em; }
   width: 100%;
   aspect-ratio: 9 / 16;
   object-fit: cover;
-  -webkit-mask: url("../images_processed/animations/frame-mask.png") center / 100% 100% no-repeat;
-          mask: url("../images_processed/animations/frame-mask.png") center / 100% 100% no-repeat;
+  -webkit-mask: url("../images_processed/animations/frame-2-mask.png") center / 100% 100% no-repeat;
+          mask: url("../images_processed/animations/frame-2-mask.png") center / 100% 100% no-repeat;
 }
 .theater-frame::after {
   content: "";
@@ -793,8 +794,8 @@ p + p { margin-top: 1em; }
   inset: 0;
   pointer-events: none;
   background: var(--frame-color);
-  -webkit-mask: url("../images_processed/animations/frame.png") center / 100% 100% no-repeat;
-          mask: url("../images_processed/animations/frame.png") center / 100% 100% no-repeat;
+  -webkit-mask: url("../images_processed/animations/frame-2.png") center / 100% 100% no-repeat;
+          mask: url("../images_processed/animations/frame-2.png") center / 100% 100% no-repeat;
 }
 .theater-frame video.active { display: block; }
 .theater button {

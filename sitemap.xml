@@ -57,6 +57,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.miracetimusic.com/gallery.html"/>
   </url>
   <url>
+    <loc>https://www.miracetimusic.com/theater.html</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.miracetimusic.com/theater.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.miracetimusic.com/fr/theater.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.miracetimusic.com/theater.html"/>
+  </url>
+  <url>
+    <loc>https://www.miracetimusic.com/fr/theater.html</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.miracetimusic.com/theater.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.miracetimusic.com/fr/theater.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.miracetimusic.com/theater.html"/>
+  </url>
+  <url>
     <loc>https://www.miracetimusic.com/press.html</loc>
     <lastmod>2026-11-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.miracetimusic.com/press.html"/>

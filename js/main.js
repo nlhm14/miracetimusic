@@ -24,7 +24,7 @@ document.querySelectorAll(".year").forEach((el) => {
 if ("IntersectionObserver" in window) {
   document.documentElement.classList.add("js");
   const targets = document.querySelectorAll(
-    ".hero .container, .page-header, .section h2, .card, .event, .gallery figure, .quote, .about > *, .embed, .email, .video-link"
+    ".hero .container, .page-header, .section h2, .card, .event, .gallery figure, .quote, .about > *, .embed, .email, .video-link, .theater"
   );
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -150,4 +150,37 @@ if ("IntersectionObserver" in window) {
   box.addEventListener("click", (e) => {
     if (e.target === box || e.target.tagName === "FIGURE") box.close();
   });
+})();
+
+// Theater: one animation shown at a time; ‹ › buttons or ← / → keys switch between them.
+// Only the visible one plays; the others are paused (and load only when first shown).
+(() => {
+  const theater = document.querySelector(".theater");
+  if (!theater) return;
+  const videos = [...theater.querySelectorAll(".theater-frame video")];
+  const count = theater.querySelector(".theater-count");
+  let current = 0;
+  const show = (i) => {
+    videos[current].pause();
+    videos[current].classList.remove("active");
+    videos[current].hidden = true;
+    current = (i + videos.length) % videos.length;
+    const v = videos[current];
+    v.classList.add("active");
+    v.hidden = false;
+    v.preload = "auto";
+    v.currentTime = 0;
+    v.play().catch(() => {});   // autoplay may be refused (e.g. power saving): the poster stays
+    count.textContent = `${current + 1} / ${videos.length}`;
+  };
+  count.textContent = `1 / ${videos.length}`;
+  theater.querySelector(".theater-prev").addEventListener("click", () => show(current - 1));
+  theater.querySelector(".theater-next").addEventListener("click", () => show(current + 1));
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest?.("input, textarea")) return;
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+  // Hide the arrows when there is only one animation
+  if (videos.length < 2) theater.querySelectorAll("button").forEach((b) => (b.hidden = true));
 })();

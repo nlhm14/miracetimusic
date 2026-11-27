@@ -12,3 +12,9 @@ then open http://localhost:8000
 - Colors & fonts: top of `css/style.css` (`:root`)
 - Images: put them in `images_processed/`
 - The menu and footer are repeated in each page: update all 5 when you change them.
+
+## After changing `css/style.css` or `js/main.js`
+Every page loads them with a version (`style.css?v=2026-11-27`) so browsers fetch the new file
+instead of an old copy from their cache. Change the version in all pages:
+
+    sed -i 's/?v=2026-11-27/?v=NEW-DATE/' *.html fr/*.html

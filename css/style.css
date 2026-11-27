@@ -770,24 +770,31 @@ p + p { margin-top: 1em; }
   align-items: center;
   gap: 24px;
 }
-/* The frame around the animation. For now a plain double rectangle; to use a drawn
-   frame later, replace the border/outline with border-image or an overlay image. */
+/* The frame around the animation: the drawn thorns (images_processed/animations/frame.png,
+   made by process_images.sh) laid over the video. The video itself is cut to the frame's
+   outline (frame-mask.png), so it doesn't show in the corners outside the thorns. */
 .theater-frame {
+  --frame-color: #000;    /* color of the thorns; e.g. var(--accent) for gold */
   position: relative;
   /* vertical 9:16 videos: as tall as the screen allows, never wider than the page */
   width: min(calc(100vw - 160px), calc((100vh - 220px) * 9 / 16), 420px);
-  border: 1px solid var(--accent);
-  outline: 1px solid var(--border);
-  outline-offset: 8px;
-  padding: 10px;
-  background: #000;
-  background-clip: content-box;
 }
 .theater-frame video {
   display: none;
   width: 100%;
-  aspect-ratio: 9 / 16;   /* the frame takes the video's exact shape: no black bars */
-  object-fit: contain;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  -webkit-mask: url("../images_processed/animations/frame-mask.png") center / 100% 100% no-repeat;
+          mask: url("../images_processed/animations/frame-mask.png") center / 100% 100% no-repeat;
+}
+.theater-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--frame-color);
+  -webkit-mask: url("../images_processed/animations/frame.png") center / 100% 100% no-repeat;
+          mask: url("../images_processed/animations/frame.png") center / 100% 100% no-repeat;
 }
 .theater-frame video.active { display: block; }
 .theater button {
@@ -814,6 +821,6 @@ p + p { margin-top: 1em; }
 }
 @media (max-width: 600px) {
   .theater { gap: 6px; }
-  .theater-frame { width: min(calc(100vw - 130px), calc((100vh - 200px) * 9 / 16), 320px); padding: 6px; outline-offset: 5px; }
+  .theater-frame { width: min(calc(100vw - 130px), calc((100vh - 200px) * 9 / 16), 320px); }
   .theater button { font-size: 2.6rem; padding: 8px 4px; }
 }

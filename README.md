@@ -15,6 +15,7 @@ then open http://localhost:8000
 
 ## After changing `css/style.css` or `js/main.js`
 Every page loads them with a version (`style.css?v=2026-11-27`) so browsers fetch the new file
-instead of an old copy from their cache. Change the version in all pages:
+instead of an old copy from their cache. Change the version in all pages
+(see the current one with `grep -o '?v=[^"]*' index.html`):
 
-    sed -i 's/?v=2026-11-27/?v=NEW-DATE/' *.html fr/*.html
+    sed -i 's/?v=CURRENT"/?v=NEW"/' *.html fr/*.html

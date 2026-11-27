@@ -775,7 +775,7 @@ p + p { margin-top: 1em; }
 .theater-frame {
   position: relative;
   /* vertical 9:16 videos: as tall as the screen allows, never wider than the page */
-  width: min(calc(100vw - 160px), calc((100vh - 260px) * 9 / 16), 360px);
+  width: min(calc(100vw - 160px), calc((100vh - 220px) * 9 / 16), 420px);
   aspect-ratio: 9 / 16;
   border: 1px solid var(--accent);
   outline: 1px solid var(--border);
@@ -815,6 +815,6 @@ p + p { margin-top: 1em; }
 }
 @media (max-width: 600px) {
   .theater { gap: 6px; }
-  .theater-frame { width: min(calc(100vw - 130px), calc((100vh - 220px) * 9 / 16), 300px); padding: 6px; outline-offset: 5px; }
+  .theater-frame { width: min(calc(100vw - 130px), calc((100vh - 200px) * 9 / 16), 320px); padding: 6px; outline-offset: 5px; }
   .theater button { font-size: 2.6rem; padding: 8px 4px; }
 }

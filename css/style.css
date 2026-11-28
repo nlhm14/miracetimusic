@@ -798,6 +798,11 @@ p + p { margin-top: 1em; }
           mask: url("../images_processed/animations/frame-2.png") center / 100% 100% no-repeat;
 }
 .theater-frame video.active { display: block; }
+/* No frame: the video alone, without the drawn thorns.
+   Used when the frame has class="theater-frame simple" in theater.html and fr/theater.html;
+   remove "simple" there to bring the thorns back. */
+.theater-frame.simple video { -webkit-mask: none; mask: none; }
+.theater-frame.simple::after { content: none; }
 .theater button {
   background: none;
   border: none;

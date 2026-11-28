@@ -154,12 +154,45 @@ if ("IntersectionObserver" in window) {
 
 // Theater: one animation shown at a time; ‹ › buttons or ← / → keys switch between them.
 // Only the visible one plays; the others are paused (and load only when first shown).
+// A click on the animation opens it large ("cinema"), over the starry background of the site.
 (() => {
   const theater = document.querySelector(".theater");
   if (!theater) return;
   const videos = [...theater.querySelectorAll(".theater-frame video")];
   const count = theater.querySelector(".theater-count");
   let current = 0;
+
+  // The cinema pop-up: a large copy of the current animation, with its own ‹ › and ×
+  const fr = document.documentElement.lang === "fr";
+  const t = fr
+    ? { close: "Fermer", prev: "Animation précédente", next: "Animation suivante", open: "Agrandir l’animation" }
+    : { close: "Close", prev: "Previous animation", next: "Next animation", open: "Enlarge the animation" };
+  const cinema = window.HTMLDialogElement && document.createElement("dialog");
+  let big;
+  if (cinema) {
+    cinema.className = "lightbox cinema";
+    cinema.innerHTML = `
+      <video muted loop playsinline></video>
+      <button class="lb-close" aria-label="${t.close}">×</button>
+      <button class="lb-prev" aria-label="${t.prev}">‹</button>
+      <button class="lb-next" aria-label="${t.next}">›</button>`;
+    // the same twinkling stars as the page, behind the animation
+    const stars = document.querySelector(".starfield");
+    if (stars) cinema.prepend(stars.cloneNode(true));
+    document.body.appendChild(cinema);
+    big = cinema.querySelector("video");
+  }
+  // put the current animation in the pop-up, starting at <time>
+  const fillCinema = (time) => {
+    const v = videos[current];
+    big.src = v.currentSrc || v.src;
+    big.poster = v.poster;
+    big.setAttribute("aria-label", v.getAttribute("aria-label"));
+    big.currentTime = time;
+    big.play().catch(() => {});
+    v.pause();                    // the small one waits behind
+  };
+
   const show = (i) => {
     videos[current].pause();
     videos[current].classList.remove("active");
@@ -170,8 +203,9 @@ if ("IntersectionObserver" in window) {
     v.hidden = false;
     v.preload = "auto";
     v.currentTime = 0;
-    v.play().catch(() => {});   // autoplay may be refused (e.g. power saving): the poster stays
     count.textContent = `${current + 1} / ${videos.length}`;
+    if (cinema?.open) fillCinema(0);
+    else v.play().catch(() => {});   // autoplay may be refused (e.g. power saving): the poster stays
   };
   count.textContent = `1 / ${videos.length}`;
   theater.querySelector(".theater-prev").addEventListener("click", () => show(current - 1));
@@ -182,5 +216,33 @@ if ("IntersectionObserver" in window) {
     if (e.key === "ArrowRight") show(current + 1);
   });
   // Hide the arrows when there is only one animation
-  if (videos.length < 2) theater.querySelectorAll("button").forEach((b) => (b.hidden = true));
+  if (videos.length < 2) {
+    theater.querySelectorAll("button").forEach((b) => (b.hidden = true));
+    cinema?.querySelectorAll(".lb-prev, .lb-next").forEach((b) => (b.hidden = true));
+  }
+
+  if (!cinema) return;
+  const frame = theater.querySelector(".theater-frame");
+  frame.tabIndex = 0;
+  frame.setAttribute("role", "button");
+  frame.setAttribute("aria-label", t.open);
+  const open = () => { fillCinema(videos[current].currentTime); cinema.showModal(); };
+  frame.addEventListener("click", open);
+  frame.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+  });
+  cinema.querySelector(".lb-close").addEventListener("click", () => cinema.close());
+  cinema.querySelector(".lb-prev").addEventListener("click", () => show(current - 1));
+  cinema.querySelector(".lb-next").addEventListener("click", () => show(current + 1));
+  // a click anywhere but on the animation or a button closes it
+  cinema.addEventListener("click", (e) => {
+    if (e.target === cinema) cinema.close();
+  });
+  // back on the page, the small animation goes on from where the big one was
+  cinema.addEventListener("close", () => {
+    big.pause();
+    const v = videos[current];
+    v.currentTime = big.currentTime;
+    v.play().catch(() => {});
+  });
 })();

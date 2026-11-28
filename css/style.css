@@ -830,3 +830,33 @@ p + p { margin-top: 1em; }
   .theater-frame { width: min(calc(100vw - 130px), calc((100vh - 200px) * 9 / 16), 320px); }
   .theater button { font-size: 2.6rem; padding: 8px 4px; }
 }
+
+/* Theater "cinema" pop-up (built by main.js): the animation large, over the starry background
+   of the site. Buttons and sizing come from .lightbox above. */
+.theater-frame { cursor: zoom-in; }
+.theater-frame:focus { outline: none; }
+.theater-frame:focus-visible { outline: 1px solid var(--border); outline-offset: 6px; }
+.cinema {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.cinema[open] { display: flex; }
+.cinema::backdrop {
+  /* same background as the page (body), without the page content */
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(194, 161, 90, 0.09), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 50% 100%, rgba(168, 52, 42, 0.07), transparent 70%),
+    var(--bg);
+}
+.cinema video {
+  /* as big as the screen allows, keeping the 9:16 shape */
+  height: calc(100vh - 64px);
+  max-width: calc(100vw - 160px);
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+}
+@media (max-width: 600px) {
+  .cinema video { height: auto; width: calc(100vw - 24px); max-width: none; max-height: calc(100vh - 120px); }
+}

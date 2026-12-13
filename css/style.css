@@ -411,6 +411,10 @@ p + p { margin-top: 1em; }
   outline-offset: 5px;
 }
 
+.cover-link { display: block; }
+.cover-link .cover { transition: outline-color 0.3s, box-shadow 0.3s; }
+.cover-link:hover .cover { outline-color: var(--accent); box-shadow: 0 0 24px rgba(194, 161, 90, 0.3); }
+
 .cover {
   aspect-ratio: 1 / 1;
   margin: 6px 6px 24px;

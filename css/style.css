@@ -422,6 +422,10 @@ p + p { margin-top: 1em; }
   object-fit: cover;
   background: var(--surface);
 }
+/* Music page: covers and video thumbnails without any frame */
+.page-music .cover, .page-music .video-link img { border: none; outline: none; }
+.page-music .cover { margin: 0 0 24px; width: 100%; }
+.page-music .video-link { padding: 0; }
 
 .embed {
   overflow: hidden;

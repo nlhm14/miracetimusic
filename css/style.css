@@ -829,6 +829,48 @@ p + p { margin-top: 1em; }
   font-family: var(--font-label);
   letter-spacing: 0.1em;
 }
+/* Sound on/off (added by main.js), right under the animation. Styled like the gold buttons
+   (.btn-primary): stands out while the sound is off, calmer once it is on (.on). */
+.theater .theater-sound,
+.lightbox .lb-sound {
+  font-family: var(--font-label);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  color: var(--text);
+  background: rgba(194, 161, 90, 0.14);
+  border: 3px double var(--accent);
+  padding: 12px 28px;
+  opacity: 1;
+  transition: background 0.4s, color 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+.theater .theater-sound:hover, .theater .theater-sound:focus-visible,
+.lightbox .lb-sound:hover, .lightbox .lb-sound:focus-visible {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 30px rgba(194, 161, 90, 0.35);
+}
+.theater .theater-sound.on,
+.lightbox .lb-sound.on {
+  background: none;
+  color: var(--accent);
+  border-color: var(--border);
+}
+.theater .theater-sound.on:hover, .theater .theater-sound.on:focus-visible,
+.lightbox .lb-sound.on:hover, .lightbox .lb-sound.on:focus-visible {
+  color: var(--text);
+  border-color: var(--accent);
+  box-shadow: 0 0 24px rgba(194, 161, 90, 0.2);
+}
+@media (max-width: 600px) {
+  .theater .theater-sound, .lightbox .lb-sound { font-size: 1.05rem; padding: 10px 20px; }
+}
+.theater .theater-sound {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: 8px;
+}
+.lb-sound { top: 16px; left: 16px; }
 @media (max-width: 600px) {
   .theater { gap: 6px; }
   .theater-frame { width: min(calc(100vw - 130px), calc((100vh - 200px) * 9 / 16), 320px); }

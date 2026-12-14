@@ -165,8 +165,37 @@ if ("IntersectionObserver" in window) {
   // The cinema pop-up: a large copy of the current animation, with its own ‹ › and ×
   const fr = document.documentElement.lang === "fr";
   const t = fr
-    ? { close: "Fermer", prev: "Animation précédente", next: "Animation suivante", open: "Agrandir l’animation" }
-    : { close: "Close", prev: "Previous animation", next: "Next animation", open: "Enlarge the animation" };
+    ? { close: "Fermer", prev: "Animation précédente", next: "Animation suivante", open: "Agrandir l’animation",
+        soundOn: "♪ Activer le son", soundOff: "♪ Couper le son" }
+    : { close: "Close", prev: "Previous animation", next: "Next animation", open: "Enlarge the animation",
+        soundOn: "♪ Turn sound on", soundOff: "♪ Turn sound off" };
+
+  // Sound: browsers only autoplay muted videos, so the animations start silent and a button
+  // turns the sound on. The choice applies to every animation, small or enlarged.
+  let soundOn = false;
+  const soundButtons = [];
+  const makeSoundButton = (className) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = className;
+    b.textContent = t.soundOn;
+    b.addEventListener("click", (e) => { e.stopPropagation(); setSound(!soundOn); });
+    soundButtons.push(b);
+    return b;
+  };
+  const setSound = (on) => {
+    soundOn = on;
+    videos.forEach((v) => (v.muted = !on));
+    if (big) big.muted = !on;
+    soundButtons.forEach((b) => {
+      b.textContent = on ? t.soundOff : t.soundOn;
+      b.classList.toggle("on", on);
+    });
+    // the video that is visible right now plays on, now with (or without) sound
+    const playing = cinema?.open ? big : videos[current];
+    playing.play().catch(() => {});
+  };
+  count.before(makeSoundButton("theater-sound"));   // right under the animation, above "1 / 4"
   const cinema = window.HTMLDialogElement && document.createElement("dialog");
   let big;
   if (cinema) {
@@ -181,6 +210,7 @@ if ("IntersectionObserver" in window) {
     if (stars) cinema.prepend(stars.cloneNode(true));
     document.body.appendChild(cinema);
     big = cinema.querySelector("video");
+    cinema.appendChild(makeSoundButton("lb-sound"));
   }
   // put the current animation in the pop-up, starting at <time>
   const fillCinema = (time) => {
@@ -217,7 +247,7 @@ if ("IntersectionObserver" in window) {
   });
   // Hide the arrows when there is only one animation
   if (videos.length < 2) {
-    theater.querySelectorAll("button").forEach((b) => (b.hidden = true));
+    theater.querySelectorAll(".theater-prev, .theater-next").forEach((b) => (b.hidden = true));
     cinema?.querySelectorAll(".lb-prev, .lb-next").forEach((b) => (b.hidden = true));
   }
 

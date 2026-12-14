@@ -245,6 +245,35 @@ if ("IntersectionObserver" in window) {
     if (e.key === "ArrowLeft") show(current - 1);
     if (e.key === "ArrowRight") show(current + 1);
   });
+  // Space bar: sound on / off (instead of scrolling the page). Also over the theater's own buttons
+  // and the enlarged view, where a button would otherwise act on Space (Enter still does);
+  // left alone in text fields and on the site's other links and buttons (menu, footer...).
+  const spaceIsSound = (e) => {
+    if (e.key !== " " || e.ctrlKey || e.metaKey || e.altKey) return false;
+    const el = e.target;
+    if (el.closest?.("input, textarea, select, [contenteditable]")) return false;
+    if (el.closest?.("a, button, [role=button]") && !el.closest(".theater, .cinema")) return false;
+    return true;
+  };
+  document.addEventListener("keydown", (e) => {
+    if (!spaceIsSound(e)) return;
+    e.preventDefault();
+    if (!e.repeat) setSound(!soundOn);
+  }, true);
+  // a focused button acts on Space when the key goes up: stop that too. Browsers differ on
+  // whether that is enough, so a click coming from that Space press is also dropped.
+  let spaceClick = false;
+  document.addEventListener("keyup", (e) => {
+    if (!spaceIsSound(e)) return;
+    e.preventDefault();
+    spaceClick = true;
+    setTimeout(() => (spaceClick = false));
+  }, true);
+  document.addEventListener("click", (e) => {
+    if (spaceClick && e.detail === 0) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  soundButtons.forEach((b) => (b.title = fr ? "Barre d’espace" : "Space bar"));
+  soundButtons.forEach((b) => b.setAttribute("aria-keyshortcuts", "Space"));
   // Hide the arrows when there is only one animation
   if (videos.length < 2) {
     theater.querySelectorAll(".theater-prev, .theater-next").forEach((b) => (b.hidden = true));
@@ -259,7 +288,7 @@ if ("IntersectionObserver" in window) {
   const open = () => { fillCinema(videos[current].currentTime); cinema.showModal(); };
   frame.addEventListener("click", open);
   frame.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+    if (e.key === "Enter") { e.preventDefault(); open(); }   // Space is the sound (see above)
   });
   cinema.querySelector(".lb-close").addEventListener("click", () => cinema.close());
   cinema.querySelector(".lb-prev").addEventListener("click", () => show(current - 1));

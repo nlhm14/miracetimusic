@@ -203,6 +203,7 @@ if ("IntersectionObserver" in window) {
     cinema.className = "lightbox cinema";
     cinema.innerHTML = `
       <video muted loop playsinline></video>
+      <p class="cinema-credit"></p>
       <button class="lb-close" aria-label="${t.close}">×</button>
       <button class="lb-prev" aria-label="${t.prev}">‹</button>
       <button class="lb-next" aria-label="${t.next}">›</button>`;
@@ -219,6 +220,7 @@ if ("IntersectionObserver" in window) {
     big.src = v.currentSrc || v.src;
     big.poster = v.poster;
     big.setAttribute("aria-label", v.getAttribute("aria-label"));
+    cinema.querySelector(".cinema-credit").textContent = v.dataset.credit || "";
     big.currentTime = time;
     big.play().catch(() => {});
     v.pause();                    // the small one waits behind

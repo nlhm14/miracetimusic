@@ -160,6 +160,7 @@ if ("IntersectionObserver" in window) {
   if (!theater) return;
   const videos = [...theater.querySelectorAll(".theater-frame video")];
   const count = theater.querySelector(".theater-count");
+  const credit = theater.querySelector(".theater-credit");   // text: data-credit of each video
   let current = 0;
 
   // The cinema pop-up: a large copy of the current animation, with its own ‹ › and ×
@@ -234,6 +235,7 @@ if ("IntersectionObserver" in window) {
     v.preload = "auto";
     v.currentTime = 0;
     count.textContent = `${current + 1} / ${videos.length}`;
+    credit.textContent = v.dataset.credit || "";
     if (cinema?.open) fillCinema(0);
     else v.play().catch(() => {});   // autoplay may be refused (e.g. power saving): the poster stays
   };

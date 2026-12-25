@@ -829,6 +829,14 @@ p + p { margin-top: 1em; }
   font-family: var(--font-label);
   letter-spacing: 0.1em;
 }
+/* Credits of the animation shown (data-credit of each video in theater.html and fr/theater.html) */
+.theater-credit {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-style: italic;
+}
 /* Sound on/off (added by main.js), right under the animation. Styled like the gold buttons
    (.btn-primary): stands out while the sound is off, calmer once it is on (.on). */
 .theater .theater-sound,
